@@ -1,0 +1,19 @@
+name: Welcome
+
+on:
+  issues:
+    types: opened
+  pull_request_target:
+    types: opened
+
+permissions: {}
+
+jobs:
+  welcome:
+    permissions:
+      issues: write
+      pull-requests: write
+    uses: OCA-devel/.github/.github/workflows/welcome.yml@main
+    with:
+      pr-extra: |
+        Review our [README.md](README.md) before submitting your PR.
